@@ -11,14 +11,22 @@ class SRT_Frontend {
 
 	public function __construct() {
 		add_filter( 'the_content', array( $this, 'append_reading_time' ) );
-		add_shortcode( 'reading_time', array( $this, 'reading_time_shortcode' ) );
+
+		// FIX: shortcode name prefixed to avoid conflict with other plugins.
+		add_shortcode( 'srt_reading_time', array( $this, 'reading_time_shortcode' ) );
+
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
-	 * Enqueue frontend stylesheet.
+	 * Enqueue frontend stylesheet — only on single posts.
+	 * FIX: was loading CSS on every page (homepage, archive, 404).
 	 */
 	public function enqueue_scripts() {
+		if ( ! is_singular() ) {
+			return;
+		}
+
 		wp_enqueue_style(
 			'srt-style',
 			SRT_URL . 'assets/css/srt-frontend.css',
@@ -29,6 +37,7 @@ class SRT_Frontend {
 
 	/**
 	 * Build the reading time HTML string.
+	 * Reused by both the_content filter and the shortcode.
 	 *
 	 * @param  int    $time    Reading time in minutes.
 	 * @param  string $wrapper 'p' for block context, 'span' for inline.
@@ -37,17 +46,19 @@ class SRT_Frontend {
 	private function build_output( $time, $wrapper = 'p' ) {
 		$wrapper = in_array( $wrapper, array( 'p', 'span' ), true ) ? $wrapper : 'p';
 
+		// Label from settings; translatable default as fallback.
 		$label = get_option( 'srt_label', '' );
 		if ( '' === $label ) {
-			/* translators: This is the default label shown before the reading time. */
+			/* translators: Default label shown before the reading time. */
 			$label = esc_html__( 'Estimated Reading Time', 'smart-reading-time' );
 		} else {
 			$label = esc_html( $label );
 		}
 
+		// Format string — %d is replaced with the minute count.
 		$format = get_option( 'srt_format', '' );
 		if ( '' === $format ) {
-			/* translators: %d = number of minutes */
+			/* translators: %d = number of minutes. */
 			$format = esc_html__( '%d min', 'smart-reading-time' );
 		}
 
@@ -55,7 +66,7 @@ class SRT_Frontend {
 
 		$output = sprintf(
 			'<%1$s class="srt-reading-time"><em>%2$s: %3$s</em></%1$s>',
-			$wrapper,
+			tag_escape( $wrapper ),
 			$label,
 			$time_text
 		);
@@ -73,11 +84,11 @@ class SRT_Frontend {
 	/**
 	 * Prepend or append reading time to single post content.
 	 *
-	 * @param  string $content Post content passed by the_content filter.
+	 * @param  string $content Post content.
 	 * @return string Modified content.
 	 */
 	public function append_reading_time( $content ) {
-		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || is_feed() || wp_doing_ajax() || is_admin() ) {
 			return $content;
 		}
 
@@ -85,9 +96,8 @@ class SRT_Frontend {
 			return $content;
 		}
 
-		$time   = SRT_Core::get_reading_time( $content );
-		$output = $this->build_output( $time, 'p' );
-
+		$time     = SRT_Core::get_reading_time( $content );
+		$output   = $this->build_output( $time, 'p' );
 		$position = get_option( 'srt_position', 'before' );
 
 		if ( 'after' === $position ) {
@@ -98,7 +108,7 @@ class SRT_Frontend {
 	}
 
 	/**
-	 * Shortcode handler — [reading_time]
+	 * Shortcode handler — [srt_reading_time]
 	 *
 	 * @return string HTML output.
 	 */

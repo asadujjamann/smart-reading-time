@@ -5,30 +5,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles Logic.
+ * Handles reading time calculation logic.
  */
 class SRT_Core {
 
 	/**
-	 * Calculate reading time.
+	 * Calculate reading time for given content.
 	 *
 	 * @param  string $content Post content.
-	 * @return int Reading time in minutes.
+	 * @return int    Reading time in minutes (minimum 1).
 	 */
 	public static function get_reading_time( $content ) {
 
 		// Remove shortcodes like [gallery].
 		$content = strip_shortcodes( $content );
 
-		// Remove HTML.
+		// Remove HTML tags.
 		$clean = wp_strip_all_tags( $content );
 
-		// Default word count (works for English).
+		// Default word count (works for Latin scripts).
 		$word_count = str_word_count( $clean );
 
-		// Fallback for non-Latin languages (Bangla, Arabic etc.).
-		if ( $word_count === 0 ) {
-			$word_count = count( preg_split( '/\s+/u', $clean, -1, PREG_SPLIT_NO_EMPTY ) );
+		// Fallback for non-Latin languages (Bangla, Arabic, CJK etc.).
+		if ( 0 === $word_count ) {
+			$word_count = count( preg_split( '/[\s\p{Z}]+/u', $clean, -1, PREG_SPLIT_NO_EMPTY ) );
 		}
 
 		// Allow developers to modify word count.
@@ -40,8 +40,8 @@ class SRT_Core {
 			$wpm = 200;
 		}
 
-		// Calculate time.
-		$reading_time = ceil( $word_count / $wpm );
+		// Calculate reading time.
+		$reading_time = (int) ceil( $word_count / $wpm );
 
 		// Ensure minimum 1 minute.
 		$reading_time = max( 1, $reading_time );

@@ -22,9 +22,24 @@ define( 'SRT_VERSION', '1.0.0' );
 define( 'SRT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SRT_URL', plugin_dir_url( __FILE__ ) );
 
-require_once SRT_PATH . 'includes/class-srt-core.php';
-require_once SRT_PATH . 'public/class-srt-frontend.php';
-require_once SRT_PATH . 'admin/class-srt-admin.php';
+
+if ( file_exists( SRT_PATH . 'includes/class-srt-core.php' ) ) {
+    require_once SRT_PATH . 'includes/class-srt-core.php';
+}
+if ( file_exists( SRT_PATH . 'public/class-srt-frontend.php' ) ) {
+    require_once SRT_PATH . 'public/class-srt-frontend.php';
+}
+if ( file_exists( SRT_PATH . 'admin/class-srt-admin.php' ) ) {
+    require_once SRT_PATH . 'admin/class-srt-admin.php';
+}
+
+
+add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), function( $links ) {
+    $settings_link = '<a href="options-general.php?page=srt-settings">Settings</a>';
+    array_unshift( $links, $settings_link );
+    return $links;
+});
+
 
 /**
  * Bootstrap the plugin on plugins_loaded.

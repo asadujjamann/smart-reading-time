@@ -1,6 +1,6 @@
 === Smart Reading Time ===
 Contributors:      asadujjamann
-Tags:              reading time, estimated reading time, read time, reading duration, reading, seo, engagement, ux
+Tags:              reading time, reading time wordpress, estimated reading time plugin, blog reading time, reading duration, read time plugin
 Requires at least: 5.0
 Tested up to:      6.8
 Stable tag:        1.0.0
@@ -8,7 +8,7 @@ Requires PHP:      7.2
 License:           GPL v2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Automatically shows estimated reading time on every post. Customize label, format, position, and reading speed from the settings page.
+Increase engagement by showing estimated reading time on every post — keep readers informed and reduce bounce rate. Customize label, format, position, and reading speed from the settings page.
 
 == Description ==
 
@@ -24,7 +24,7 @@ After activating the plugin, reading time appears automatically before every pos
 * Custom label text — change "Estimated Reading Time" to anything you like
 * Custom time format — use "%d min", "%d minutes", or any text with %d as placeholder
 * Enable / disable without deactivating the plugin
-* `[reading_time]` shortcode — place reading time anywhere
+* `[srt_reading_time]` shortcode — place reading time anywhere
 * Works with non-Latin scripts (Bengali, Arabic, CJK, etc.)
 * Lightweight: no jQuery, no external requests
 * Developer-friendly: `srt_reading_time_output`, `srt_word_count`, `srt_output_html` filters
@@ -32,7 +32,7 @@ After activating the plugin, reading time appears automatically before every pos
 
 **Shortcode usage:**
 
-Place `[reading_time]` in any post, page, or widget to display the reading time for the current post.
+Place `[srt_reading_time]` in any post, page, or widget to display the reading time for the current post.
 
 **Coming soon:**
 
@@ -61,7 +61,7 @@ Yes. Use the **Label** field in Settings to replace "Estimated Reading Time" wit
 Yes. Use the **Time Format** field. The placeholder `%d` will be replaced with the number of minutes. Examples: `%d min`, `%d minutes`, `%d dakika`.
 
 = Can I show the reading time only in specific locations? =
-Disable the automatic insertion by unchecking **Enable Plugin** in settings, then use the `[reading_time]` shortcode to place it exactly where you want.
+Disable the automatic insertion by unchecking **Enable Plugin** in settings, then use the `[srt_reading_time]` shortcode to place it exactly where you want.
 
 = Does it work with Bengali, Arabic, or other non-Latin scripts? =
 Yes. The plugin first tries the standard Latin word counter, then falls back to a whitespace-based counter that works for any language.
@@ -71,6 +71,12 @@ Currently the automatic insertion works for posts only. Custom post type support
 
 = Is it translation-ready? =
 Yes. The plugin is fully translatable using standard `.po` / `.mo` files.
+
+== Why Use This Plugin? ==
+
+- Improve user engagement
+- Reduce bounce rate
+- Help readers estimate time commitment
 
 == Screenshots ==
 
@@ -87,7 +93,7 @@ Yes. The plugin is fully translatable using standard `.po` / `.mo` files.
 * Custom label and time format
 * Enable / disable toggle
 * Non-Latin language support (Bengali, Arabic, CJK)
-* [reading_time] shortcode support
+* [srt_reading_time] shortcode support
 * Developer filters: srt_reading_time_output, srt_word_count, srt_output_html
 * Translation-ready
 

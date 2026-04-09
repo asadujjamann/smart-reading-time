@@ -27,6 +27,7 @@ class SRT_Admin {
 
 	/**
 	 * Sanitize the enable/disable checkbox.
+	 * Unchecked checkbox sends nothing — treat as 0.
 	 *
 	 * @param  mixed $value Raw input.
 	 * @return int   1 or 0.
@@ -78,7 +79,7 @@ class SRT_Admin {
 			return '%d min';
 		}
 
-		if ( strpos( $value, '%d' ) === false ) {
+		if ( false === strpos( $value, '%d' ) ) {
 			add_settings_error(
 				'srt_format',
 				'srt_format_invalid',
@@ -129,9 +130,7 @@ class SRT_Admin {
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 
 			<form method="post" action="options.php">
-				<?php
-				settings_fields( 'srt_group' );
-				?>
+				<?php settings_fields( 'srt_group' ); ?>
 
 				<table class="form-table" role="presentation">
 
@@ -258,7 +257,7 @@ class SRT_Admin {
 			<h2><?php esc_html_e( 'Shortcode', 'smart-reading-time' ); ?></h2>
 			<p>
 				<?php esc_html_e( 'Place reading time anywhere in a post or page:', 'smart-reading-time' ); ?>
-				<code>[reading_time]</code>
+				<code>[srt_reading_time]</code>
 			</p>
 		</div>
 		<?php
